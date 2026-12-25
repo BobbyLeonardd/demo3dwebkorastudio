@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KORA ATELIER | Rumah Busana Arsitektural</title>
+  <meta name="description" content="KORA ATELIER: rumah busana independen dengan potongan kotak arsitektural, kain gramasi berat, detail logam kuningan, dan ruang inspeksi pakaian interaktif.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+
+  <div class="cursor-reticle" id="cursor-reticle" aria-hidden="true">
+    <span class="cursor-ring"></span>
+    <span class="cursor-readout" id="cursor-readout">PUTAR</span>
+  </div>
+
+  <!-- Fullscreen Continuous Scroll Couture Ribbon & Atelier Stage -->
+  <canvas id="hero-3d-canvas" class="hero-3d-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header is-light" id="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="KORA ATELIER, kembali ke atas">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span class="brand-wordmark">KORA</span>
+        <span class="brand-sub">ATELIER</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navigasi utama">
+        <a href="#hero" class="nav-link is-active" data-nav="hero">Beranda</a>
+        <a href="#koleksi" class="nav-link" data-nav="koleksi">Koleksi</a>
+        <a href="#studio" class="nav-link" data-nav="studio">Ruang Pas</a>
+        <a href="#pesanan" class="nav-link" data-nav="pesanan">Pesanan</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="ctrl-btn" id="global-pause-btn" aria-pressed="false" aria-label="Jeda atau lanjutkan animasi layar">
+          Jeda Gerak
+        </button>
+        <button type="button" class="bag-trigger" id="bag-open-btn" aria-label="Buka tas belanja" aria-haspopup="dialog" aria-controls="bag-drawer">
+          <span>Tas</span>
+          <span class="bag-count" id="bag-count" aria-live="polite">0</span>
+        </button>
+        <button type="button" class="mobile-menu-trigger" id="mobile-menu-btn" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-nav-panel">
+          Menu
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav-panel" id="mobile-nav-panel" aria-label="Navigasi seluler" hidden>
+      <a href="#hero" class="mobile-nav-link">Beranda</a>
+      <a href="#koleksi" class="mobile-nav-link">Koleksi</a>
+      <a href="#studio" class="mobile-nav-link">Ruang Pas</a>
+      <a href="#pesanan" class="mobile-nav-link">Pesanan</a>
+      <a href="https://izzul-dev.pages.dev/" target="_blank" rel="noopener noreferrer" class="mobile-nav-link mobile-nav-back">Kembali ke Portofolio Pembuat</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- SECTION 1: FULLSCREEN GALLERY LIGHT HERO WITH COUTURE SILK RIBBONS & HANGTAGS -->
+    <section class="hero-stage" id="hero" aria-labelledby="hero-heading">
+      <div class="container hero-overlay">
+        <div class="hero-row">
+          <div class="hero-left">
+            <p class="hero-eyebrow">KOLEKSI INTI / MUSIM INI</p>
+            <h1 id="hero-heading" class="hero-statement">
+              BUSANA YANG BISA KAMU RASAKAN.
+            </h1>
+            <div class="hero-cta-group">
+              <a href="#studio" class="btn btn-dark-solid">Pilih Potongan</a>
+              <a href="#koleksi" class="btn btn-light-outline">Lihat Koleksi</a>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <div class="hero-tech-pair" aria-label="Ringkasan koleksi">
+              <div class="tech-unit">
+                <span class="tech-big">03</span>
+                <span class="tech-caption">SILUET INTI</span>
+              </div>
+              <div class="tech-unit">
+                <span class="tech-big">04</span>
+                <span class="tech-caption">WARNA KAIN</span>
+              </div>
+            </div>
+            <p class="hero-brief">
+              Rumah busana independen dengan potongan kotak arsitektural, kain gramasi berat, dan detail kuningan yang dirancang untuk jatuh rapi di badan.
+            </p>
+            <p class="hero-block-readout" id="hero-block-readout" role="status" aria-live="polite">
+              Seret panggung atau klik salah satu tag gantung untuk memilih siluet busana.
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-giant-band" aria-hidden="true">
+          <span class="hero-giant-word">KORA STUDIO</span>
+        </div>
+
+        <div class="hero-foot-cue">
+          <span>Gerakkan kursor untuk menyapu pita sutra &amp; tag koleksi</span>
+          <span>Gulir ke bawah</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PITCH-OBSIDIAN DARK SHOWCASE WITH SWEEPING CHAMPAGNE SILK SASH -->
+    <section class="showcase-dark" id="koleksi" aria-labelledby="koleksi-heading">
+      <div class="container showcase-inner">
+        <div class="showcase-left">
+          <p class="section-index">01 / KOLEKSI ARSIP</p>
+          <h2 id="koleksi-heading" class="showcase-heading">
+            Empat pilar potongan yang bereaksi terhadap gerak kursor.
+          </h2>
+
+          <div class="editorial-index" id="editorial-index" role="list">
+            <button type="button" class="index-row is-active" data-preview-garment="boxy-tee" data-preview-fabric="obsidian">
+              <span class="index-num">01</span>
+              <span class="index-title">HEAVYWEIGHT BOXY TEE</span>
+              <span class="index-meta">420 GSM / Rp 685.000</span>
+            </button>
+            <button type="button" class="index-row" data-preview-garment="atelier-jacket" data-preview-fabric="umber">
+              <span class="index-num">02</span>
+              <span class="index-title">CROPPED ATELIER JACKET</span>
+              <span class="index-meta">540 GSM / Rp 1.890.000</span>
+            </button>
+            <button type="button" class="index-row" data-preview-garment="shell-hoodie" data-preview-fabric="slate">
+              <span class="index-num">03</span>
+              <span class="index-title">TECHNICAL DRAPED HOODIE</span>
+              <span class="index-meta">480 GSM / Rp 1.450.000</span>
+            </button>
+            <a href="#pesanan" class="index-row index-row--link">
+              <span class="index-num">04</span>
+              <span class="index-title">FITTING &amp; PESANAN KUSTOM</span>
+              <span class="index-meta">ATELIER / BRIEF</span>
+            </a>
+          </div>
+
+          <div class="showcase-active-bar">
+            <p class="showcase-active-copy" id="showcase-active-copy">
+              Kaus berpotongan kotak dengan jatuhan bahu longgar, kerah rib tebal yang tidak mudah melar, serta sablon tipografi punggung bertekstur matte.
+            </p>
+            <button type="button" class="btn btn-crimson" id="showcase-open-studio-btn">
+              Lihat Potongan di Ruang Pas
+            </button>
+          </div>
+        </div>
+
+        <div class="showcase-spacer" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE GARMENT INSPECTOR & STORE CONFIGURATOR -->
+    <section class="studio-section" id="studio" aria-labelledby="studio-heading">
+      <div class="container studio-grid">
+        <div class="stage-column">
+          <div class="stage-shell" id="stage-shell">
+            <canvas id="garment-canvas" class="garment-canvas" role="img" aria-label="Tampilan busana interaktif KORA ATELIER yang mengikuti gerak kursor dan dapat diputar ke semua sisi"></canvas>
+
+            <div class="stage-status" id="stage-loading" role="status" aria-live="polite">
+              <div class="stage-spinner" aria-hidden="true"></div>
+              <p class="stage-status-title">Menyiapkan ruang pas...</p>
+              <p class="stage-status-sub">Memuat serat kain, pencahayaan studio, dan detail jahitan.</p>
+            </div>
+
+            <div class="stage-status stage-error" id="stage-error" role="alert" hidden>
+              <p class="stage-status-title">Tampilan pakaian tidak dapat dimuat</p>
+              <p class="stage-status-sub" id="stage-error-msg">Periksa koneksi internet atau dukungan grafis pada peramban Anda.</p>
+              <button type="button" class="btn btn-secondary" id="stage-retry-btn">Muat Ulang Ruang Pas</button>
+            </div>
+
+            <div class="stage-hud-top">
+              <div class="stage-piece-meta">
+                <span class="stage-code" id="hud-code">KR-01</span>
+                <span class="stage-divider" aria-hidden="true">/</span>
+                <span class="stage-fabric" id="hud-fabric">Obsidian Noir</span>
+              </div>
+              <div class="stage-telemetry" id="hud-telemetry" aria-live="off">
+                CAHAYA X 00 / Y 00
+              </div>
+            </div>
+
+            <div class="stage-controls" role="toolbar" aria-label="Kontrol sudut pandang pakaian">
+              <div class="control-group" role="group" aria-label="Sudut pandang">
+                <button type="button" class="stage-btn is-active" data-cam="front" aria-pressed="true">Depan</button>
+                <button type="button" class="stage-btn" data-cam="back" aria-pressed="false">Belakang</button>
+                <button type="button" class="stage-btn" data-cam="macro" aria-pressed="false">Detail Kain</button>
+              </div>
+              <div class="control-group" role="group" aria-label="Tampilan pola">
+                <button type="button" class="stage-btn" id="wireframe-btn" aria-pressed="false">Pola Jahit</button>
+                <button type="button" class="stage-btn" id="motion-pause-btn" aria-pressed="false">Jeda Gerak</button>
+                <button type="button" class="stage-btn" id="reset-view-btn">Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="stage-hint">
+            Seret langsung pada pakaian untuk melihat semua sisi. Gerakkan kursor untuk menggeser cahaya studio dan ayunan label gantung.
+          </p>
+        </div>
+
+        <div class="config-column">
+          <div class="config-header">
+            <p class="section-index">02 / RUANG PAS ATELIER</p>
+            <h2 id="studio-heading" class="studio-title">
+              Uji siluet, warna kain, dan jatuhan ukuran secara langsung.
+            </h2>
+            <p class="studio-lead" id="active-summary">
+              Kaus berpotongan kotak dengan jatuhan bahu longgar, kerah rib tebal yang tidak mudah melar, serta sablon tipografi punggung bertekstur matte.
+            </p>
+          </div>
+
+          <div class="config-block">
+            <div class="config-label-row">
+              <span class="config-label">Siluet Busana</span>
+              <span class="config-value" id="active-category">Atasan Esensial</span>
+            </div>
+            <div class="silhouette-list" id="silhouette-list" role="radiogroup" aria-label="Pilih siluet busana"></div>
+          </div>
+
+          <div class="config-block">
+            <div class="config-label-row">
+              <span class="config-label">Warna &amp; Serat Kain</span>
+              <span class="config-value" id="active-fabric-name">Obsidian Noir</span>
+            </div>
+            <div class="swatch-row" id="swatch-row" role="radiogroup" aria-label="Pilih warna kain"></div>
+            <p class="fabric-note" id="active-fabric-note">
+              Hitam arang pekat dengan pantulan serat halus dan cahaya tepi tembaga.
+            </p>
+          </div>
+
+          <div class="config-block">
+            <div class="config-label-row">
+              <span class="config-label">Ukuran &amp; Proporsi</span>
+              <span class="config-value" id="active-size-spec">Dada 120 cm, Panjang 69 cm</span>
+            </div>
+            <div class="size-row" id="size-row" role="radiogroup" aria-label="Pilih ukuran busana"></div>
+          </div>
+
+          <div class="spec-mini-ledger" aria-label="Spesifikasi potongan aktif">
+            <div><span>Gramasi</span><strong id="spec-gsm">420 GSM</strong></div>
+            <div><span>Komposisi</span><strong id="spec-composition">100% Combed Heavy Cotton</strong></div>
+            <div><span>Detail Logam</span><strong id="spec-hardware">Pelat kelim kuningan disikat</strong></div>
+          </div>
+
+          <div class="purchase-bar">
+            <div class="price-stack">
+              <span class="price-caption">Harga Ritel</span>
+              <span class="price-figure" id="active-price">Rp 685.000</span>
+            </div>
+            <button type="button" class="btn btn-crimson" id="add-to-bag-btn">
+              Tambah ke Tas
+            </button>
+          </div>
+
+          <p class="feedback-line" id="add-feedback" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: CUSTOM FITTING & ATELIER INQUIRY WITH FLOATING BRASS HANGER & SILK FINALE -->
+    <section class="inquiry-section" id="pesanan" aria-labelledby="pesanan-heading">
+      <div class="container inquiry-grid">
+        <div class="inquiry-copy">
+          <p class="section-index">03 / FITTING &amp; PESANAN KUSTOM</p>
+          <h2 id="pesanan-heading" class="section-title">Pesan penyesuaian ukuran atau bangun etalase digital seperti ini untuk brand Anda.</h2>
+          <p class="section-copy">
+            Formulir ini berjalan dalam mode simulasi tanpa mengirim data keluar. Jika Anda ingin membuat etalase interaktif serupa untuk bisnis atau merek Anda, buka portofolio pembuatnya di bawah ini.
+          </p>
+          <a href="https://izzul-dev.pages.dev/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary inquiry-portfolio-link">Lihat Portofolio &amp; Hubungi Pembuat</a>
+        </div>
+
+        <form class="inquiry-form" id="inquiry-form" novalidate>
+          <div class="field-group">
+            <label for="inq-name" class="field-label">Nama Anda</label>
+            <input type="text" id="inq-name" name="name" class="field-input" placeholder="Nama lengkap atau nama brand" autocomplete="name" required>
+            <span class="field-error" id="err-name" aria-live="polite"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="inq-email" class="field-label">Alamat Email</label>
+            <input type="email" id="inq-email" name="email" class="field-input" placeholder="email@contoh.com" autocomplete="email" required>
+            <span class="field-error" id="err-email" aria-live="polite"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="inq-garment" class="field-label">Pilihan Potongan</label>
+            <select id="inq-garment" name="garment" class="field-input">
+              <option value="KR-01 Heavyweight Boxy Tee">KR-01 Heavyweight Boxy Tee</option>
+              <option value="KR-02 Cropped Atelier Jacket">KR-02 Cropped Atelier Jacket</option>
+              <option value="KR-03 Technical Draped Hoodie">KR-03 Technical Draped Hoodie</option>
+              <option value="Pesanan Etalase Brand Kustom">Pesanan Etalase Brand Kustom</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="inq-notes" class="field-label">Catatan Ukuran atau Permintaan</label>
+            <textarea id="inq-notes" name="notes" class="field-input field-textarea" rows="3" placeholder="Tulis preferensi ukuran, pilihan kain, atau kebutuhan proyek Anda..." required></textarea>
+            <span class="field-error" id="err-notes" aria-live="polite"></span>
+          </div>
+
+          <div class="form-footer">
+            <button type="submit" class="btn btn-crimson" id="inquiry-submit-btn">Kirim Simulasi Permintaan</button>
+            <p class="form-status" id="inquiry-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-wordmark">KORA ATELIER</span>
+        <p class="footer-note">Etalase konsep interaktif untuk simulasi portofolio. Tidak ada transaksi pembayaran nyata.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#hero">Beranda</a>
+        <a href="#koleksi">Koleksi</a>
+        <a href="#studio">Ruang Pas</a>
+        <a href="#pesanan">Pesanan</a>
+        <a href="https://izzul-dev.pages.dev/" target="_blank" rel="noopener noreferrer">Portofolio Izzul Fath</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="bag-backdrop" hidden></div>
+  <aside class="bag-drawer" id="bag-drawer" role="dialog" aria-modal="true" aria-labelledby="bag-title" hidden>
+    <div class="drawer-head">
+      <h2 id="bag-title" class="drawer-title">Tas Belanja</h2>
+      <button type="button" class="drawer-close" id="bag-close-btn" aria-label="Tutup tas belanja">Tutup</button>
+    </div>
+
+    <div class="drawer-body" id="bag-items-container"></div>
+
+    <div class="drawer-foot" id="bag-footer" hidden>
+      <div class="bag-summary-row">
+        <span>Subtotal</span>
+        <strong id="bag-subtotal">Rp 0</strong>
+      </div>
+      <p class="bag-disclaimer">Simulasi etalase konsep. Tidak ada penagihan atau pembayaran sungguhan.</p>
+      <button type="button" class="btn btn-crimson bag-checkout-btn" id="open-checkout-btn">Lanjut Simulasi Checkout</button>
+    </div>
+  </aside>
+
+  <div class="modal-backdrop" id="checkout-backdrop" hidden>
+    <div class="checkout-modal" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+      <div class="modal-head">
+        <h2 id="checkout-title" class="drawer-title">Ringkasan Simulasi Checkout</h2>
+        <button type="button" class="drawer-close" id="checkout-close-btn" aria-label="Tutup ringkasan checkout">Tutup</button>
+      </div>
+      <div class="modal-body" id="checkout-body"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" id="checkout-cancel-btn">Kembali ke Tas</button>
+        <button type="button" class="btn btn-crimson" id="checkout-confirm-btn">Konfirmasi Simulasi</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
